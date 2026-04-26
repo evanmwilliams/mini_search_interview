@@ -42,8 +42,6 @@ def build_index(root: Path) -> Index:
     index = Index()
     for doc_id, path in enumerate(_iter_text_files(root)):
         text = path.read_text(encoding="utf-8", errors="ignore")
-        # Normalize apostrophes so they don't split tokens.
-        text = text.replace("'", "")
         tokens = tokenize(text)
         index.docs[doc_id] = {
             "path": str(path.relative_to(root)),

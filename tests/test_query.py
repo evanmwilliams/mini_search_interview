@@ -125,6 +125,12 @@ def test_rare_terms_increase_score(indexed_corpus: Path):
 # ---------- search: more anchor tests ----------
 
 
+def test_query_finds_apostrophe_terms(indexed_corpus: Path):
+    idx = load_index(indexed_corpus)
+    assert _paths(search(idx, "it's")) == ["notes.txt"]
+    assert _paths(search(idx, "don't")) == ["notes.txt"]
+
+
 def test_phrase_repeated_in_doc_returns_one_result(indexed_corpus: Path):
     # apples.txt: "Apples are red. Apples are sweet..." -> "apples are" appears twice.
     idx = load_index(indexed_corpus)
