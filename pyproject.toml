@@ -1,0 +1,18 @@
+[project]
+name = "mini_search"
+version = "0.1.0"
+description = "A small filesystem search engine."
+requires-python = ">=3.10"
+
+[project.scripts]
+mini_search = "mini_search.cli:main"
+
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+include = ["mini_search*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
